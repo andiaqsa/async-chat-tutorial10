@@ -34,3 +34,17 @@ Untuk mengubah port menjadi 8080, modifikasi dilakukan pada dua belah pihak agar
 **Is it also using the same websocket protocol? Where is it defined?**
 Ya, aplikasi ini tetap menggunakan protokol WebSocket yang sama. 
 Protokol ini didefinisikan secara eksplisit di sisi **Client** pada bagian string URI `"ws://..."` (ws adalah singkatan dari websocket). Sedangkan di sisi **Server**, protokolnya didefinisikan secara implisit ketika koneksi TCP biasa (`socket`) di- *upgrade* menjadi koneksi WebSocket melalui pemanggilan fungsi `ServerBuilder::new().accept(socket).await`.
+
+
+## Experiment 2.3: Small changes, add IP and Port
+
+![alt text](image-9.png)
+![alt text](image-10.png)
+![alt text](image-11.png)
+![alt text](image-12.png)
+
+**Penjelasan Modifikasi:**
+Pada eksperimen ini, saya melakukan modifikasi format cetakan (`println!`) pada file `server.rs` dan `client.rs`. 
+- **Di sisi Server (`server.rs`)**: Saya mengubah log saat ada koneksi masuk untuk menampilkan identitas nama komputer beserta IP dan Port klien (`New connection from Andi's Computer{addr}`). Saya juga mengubah format log pesan yang diterima server menjadi `From client {addr} "{text}"`. Informasi IP dan Port klien (`addr`) didapatkan langsung dari hasil pemanggilan `listener.accept()`.
+- **Di sisi Client (`client.rs`)**: Saya menambahkan awalan `"Andi's Computer - From server: "` pada setiap pesan yang dicetak ke terminal (baik pesan selamat datang maupun pesan *broadcast*). 
+- Adapun data berupa `{IP}:{Port}` pengirim yang tampil di terminal klien sebenarnya dirangkai di dalam server (`format!("{addr}: {text}")`) sebelum dikirimkan ke *broadcast channel*, sehingga klien hanya bertugas menerimanya saja dan mencetaknya ke layar.

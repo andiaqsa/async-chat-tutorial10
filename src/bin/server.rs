@@ -25,7 +25,7 @@ async fn handle_connection(
                 };
                 
                 if let Some(text) = msg.as_text() {
-                    println!("Received from {addr}: {text}");
+                    println!("From client {addr} \"{text}\"");
                     // Kirim pesan ke semua client yang terhubung
                     let _ = bcast_tx.send(format!("{addr}: {text}"));
                 }
@@ -47,7 +47,7 @@ async fn main() -> Result<(), Box<dyn Error + Send + Sync>> {
 
     loop {
         let (socket, addr) = listener.accept().await?;
-        println!("New connection from {addr:?}");
+        println!("New connection from Andi's Computer{addr}");
         let bcast_tx = bcast_tx.clone();
         
         tokio::spawn(async move {
